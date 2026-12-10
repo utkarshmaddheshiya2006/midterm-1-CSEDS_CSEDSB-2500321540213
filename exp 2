@@ -1,0 +1,31 @@
+class EventEmitter {
+    constructor() {
+        this.events = {};
+    }
+
+    on(event, callback) {
+        if (!this.events[event]) {
+            this.events[event] = [];
+        }
+        this.events[event].push(callback);
+    }
+
+    emit(event) {
+        if (this.events[event]) {
+            this.events[event].forEach(callback => callback());
+        }
+    }
+}
+
+const myEmitter = new EventEmitter();
+
+myEmitter.on("greet", () => {
+    console.log("Hello! Welcome to Node.js");
+});
+
+myEmitter.on("exit", () => {
+    console.log("Exit event triggered");
+});
+
+myEmitter.emit("greet");
+myEmitter.emit("exit");
